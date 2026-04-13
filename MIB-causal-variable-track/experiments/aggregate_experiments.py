@@ -1,15 +1,11 @@
-from pathlib import Path
 import json
 import os
-import sys
 import tempfile
 from typing import Any
 
-sys.path.append(str(Path(__file__).resolve().parent.parent / "CausalAbstraction"))
-
 from causalab.causal.causal_utils import save_counterfactual_examples
 from causalab.experiments.interchange_targets import build_residual_stream_targets
-from causalab.experiments.jobs.DAS_grid import train_DAS
+from causalab.experiments.train import train_interventions
 
 
 def _flatten_datasets(datasets_dict):
@@ -90,7 +86,7 @@ def residual_stream_baselines(
                 target_output=True,
             )
             output_dir = os.path.join(base_output_dir, f"DAS_{target_variable}")
-            run_result = train_DAS(
+            run_result = train_interventions(
                 causal_model=task,
                 interchange_targets=targets,
                 train_dataset_path=train_path,
@@ -101,7 +97,6 @@ def residual_stream_baselines(
                 metric=checker,
                 config=_convert_config(config, target_variable),
                 save_results=True,
-                verbose=verbose,
             )
             results[target_variable] = run_result
 
@@ -110,9 +105,8 @@ def residual_stream_baselines(
         json.dump(
             {
                 var: {
-                    "train_avg_score": result["metadata"]["train_avg_score"],
-                    "test_avg_score": result["metadata"]["test_avg_score"],
-                    "test_best_location": result["metadata"]["test_best_location"],
+                    "train_avg_score": result["avg_train_score"],
+                    "test_avg_score": result["avg_test_score"],
                     "output_dir": os.path.join(base_output_dir, f"DAS_{var}"),
                 }
                 for var, result in results.items()

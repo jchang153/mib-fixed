@@ -2,7 +2,6 @@ import sys, os
 from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 sys.path.append(str(Path(__file__).resolve().parent.parent.parent))
-sys.path.append(str(Path(__file__).resolve().parent.parent.parent / "CausalAbstraction"))
 
 
 from causalab.causal.causal_model import CausalModel

@@ -1,11 +1,7 @@
-from pathlib import Path
-import sys
 from typing import Callable, Any
 
 from tqdm.auto import tqdm
 from datasets import Dataset
-
-sys.path.append(str(Path(__file__).resolve().parent.parent / "CausalAbstraction"))
 
 from causalab.experiments.filter import filter_dataset
 from tasks.hf_dataloader import CounterfactualDataset

@@ -6,8 +6,6 @@ import sys
 from pathlib import Path
 from typing import Iterator, Any
 
-sys.path.append(str(Path(__file__).resolve().parent.parent / "CausalAbstraction"))
-
 
 @dataclass
 class CounterfactualDataset:
